@@ -1,0 +1,70 @@
+
+import sqlite3
+
+# Створюємо базу даних
+db = sqlite3.connect("FruitBasket.db")
+cursor = db.cursor()
+
+# Створюємо таблицю Fruits
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Fruits (
+    ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    "Назва фрукта" TEXT,
+    "Колір" TEXT
+)
+""")
+
+# Очищаємо таблицю перед додаванням фруктів
+cursor.execute("DELETE FROM Fruits")
+
+# Додаємо фрукти в таблицю
+cursor.execute("""
+INSERT INTO Fruits ("Назва фрукта", "Колір")
+VALUES ("Яблуко", "Червоний")
+""")
+
+cursor.execute("""
+INSERT INTO Fruits ("Назва фрукта", "Колір")
+VALUES ("Банан", "Жовтий")
+""")
+
+cursor.execute("""
+INSERT INTO Fruits ("Назва фрукта", "Колір")
+VALUES ("Апельсин", "Помаранчевий")
+""")
+
+# Змінюємо колір яблука на зелений
+cursor.execute("""
+UPDATE Fruits
+SET "Колір" = "Зелений"
+WHERE "Назва фрукта" = "Яблуко"
+""")
+
+# Виводимо фрукти жовтого кольору
+print("Фрукти жовтого кольору:")
+
+cursor.execute("""
+SELECT * FROM Fruits
+WHERE "Колір" = "Жовтий"
+""")
+
+fruits = cursor.fetchall()
+
+for fruit in fruits:
+    print(fruit)
+
+# Виводимо всі фрукти
+print("Всі фрукти:")
+
+cursor.execute("SELECT * FROM Fruits")
+
+fruits = cursor.fetchall()
+
+for fruit in fruits:
+    print(fruit)
+
+# Зберігаємо зміни і закриваємо базу даних
+db.commit()
+db.close()
+
+print("Роботу виконано!")
